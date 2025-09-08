@@ -117,7 +117,7 @@ Ce projet a été développé dans le cadre d'un **projet tutoré** en fin d'ann
 ## 📸 Captures d'écran
 
 ### Authentification
-![Login](https://raw.githubusercontent.com/AyaElHaddaj/pharmacy-stock-management/master/screenshots/login.png)
+![Login](./screenshots/login.png)
 
 ### Tableau de Bord
 ![Tableau de bord](./screenshots/home_screen.png)
