@@ -1,5 +1,5 @@
 name: pharmacy_stock_management_app
-description: "A new Flutter project."
+description: "Pharma Stock - application mobile Flutter de gestion de stock pour une pharmacie (médicaments, catégories, fournisseurs, alertes de rupture de stock)."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
