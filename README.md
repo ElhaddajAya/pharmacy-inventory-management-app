@@ -18,29 +18,39 @@ Cette application permet aux pharmaciens de gérer efficacement leur inventaire 
 ### 💊 Gestion des Médicaments
 - Liste complète des médicaments avec recherche
 - Affichage par catégories
-- Ajout, modification et suppression (admin uniquement)
+- Ajout et modification par tous les utilisateurs (mise à jour du stock, des prix)
+- Suppression réservée à l'administrateur
 - Alertes visuelles pour les stocks faibles
 - Suivi des prix et fournisseurs
 
 ### 📦 Gestion des Catégories
 - Organisation des produits par catégories
 - Icônes et couleurs personnalisables
-- Gestion CRUD complète pour les administrateurs
+- Gestion CRUD complète réservée à l'administrateur
 
 ### 🏪 Gestion des Fournisseurs
 - Liste des fournisseurs avec informations de contact
 - Fonction d'appel direct
-- Ajout et modification des fournisseurs
+- Ajout, modification et suppression des fournisseurs (administrateur)
 
 ### 🔔 Notifications Automatiques
-- Notifications push pour les ruptures de stock
+- Notifications locales pour les ruptures de stock
 - Vérification automatique toutes les 15 minutes
 - Navigation directe vers les produits concernés
 
 ### 👤 Système d'Utilisateurs
 - Authentification avec rôles (Admin/Assistant)
 - Gestion des profils utilisateurs
-- Permissions différenciées selon le rôle
+- Permissions différenciées selon le rôle :
+
+| Action | Utilisateur (assistant, responsable stock) | Administrateur (pharmacien) |
+|---|:---:|:---:|
+| Consulter, rechercher, voir les ruptures, appeler un fournisseur | ✅ | ✅ |
+| Ajouter et modifier un médicament (stock, prix) | ✅ | ✅ |
+| Supprimer un médicament | ❌ | ✅ |
+| Gérer les catégories et les fournisseurs | ❌ | ✅ |
+
+Les utilisateurs gèrent le stock au quotidien, tandis que les suppressions et les données de référence (catégories, fournisseurs) sont réservées à l'administrateur, pour éviter les erreurs.
 
 ## 🛠️ Technologies Utilisées
 

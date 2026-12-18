@@ -314,7 +314,8 @@ class _MedicineListScreenState extends State<MedicineListScreen> {
                           SizedBox(width: 10),
                           Column(
                             mainAxisSize: MainAxisSize.min,
-                            children: userRole == "admin" ? [
+                            children: [
+                              // Tous les utilisateurs peuvent modifier un médicament (stock, prix...)
                               IconButton(
                                 icon: Icon(Icons.edit),
                                 color: Colors.lightBlueAccent,
@@ -330,14 +331,16 @@ class _MedicineListScreenState extends State<MedicineListScreen> {
                                   }
                                 },
                               ),
-                              IconButton(
-                                icon: Icon(Icons.delete),
-                                color: Colors.red,
-                                onPressed: () {
-                                  _showDeleteConfirmation(context, medicine);
-                                },
-                              ),
-                            ] : []
+                              // Seul l'admin peut supprimer un médicament
+                              if (userRole == "admin")
+                                IconButton(
+                                  icon: Icon(Icons.delete),
+                                  color: Colors.red,
+                                  onPressed: () {
+                                    _showDeleteConfirmation(context, medicine);
+                                  },
+                                ),
+                            ]
                           ),
                         ],
                       ),
@@ -350,7 +353,8 @@ class _MedicineListScreenState extends State<MedicineListScreen> {
           ),
         ],
       ),
-      floatingActionButton: userRole == "admin" ? FloatingActionButton(
+      // Tous les utilisateurs peuvent ajouter un médicament
+      floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.lightBlueAccent,
         foregroundColor: Colors.white,
         onPressed: () async {
@@ -366,7 +370,7 @@ class _MedicineListScreenState extends State<MedicineListScreen> {
           fetchMedicines();
         },
         child: Icon(Icons.add),
-      ) : null
+      ),
     );
   }
 }

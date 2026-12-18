@@ -321,7 +321,8 @@ class _AllMedicinesScreenState extends State<AllMedicinesScreen> {
                           SizedBox(width: 10),
                           Column(
                             mainAxisSize: MainAxisSize.min,
-                            children: userRole == "admin" ? [
+                            children: [
+                              // Tous les utilisateurs peuvent modifier un médicament (stock, prix...)
                               IconButton(
                                 icon: Icon(Icons.edit),
                                 color: Colors.lightBlueAccent,
@@ -337,14 +338,16 @@ class _AllMedicinesScreenState extends State<AllMedicinesScreen> {
                                   }
                                 },
                               ),
-                              IconButton(
-                                icon: Icon(Icons.delete),
-                                color: Colors.red,
-                                onPressed: () {
-                                  _showDeleteConfirmation(context, medicine);
-                                },
-                              ),
-                            ] : []
+                              // Seul l'admin peut supprimer un médicament
+                              if (userRole == "admin")
+                                IconButton(
+                                  icon: Icon(Icons.delete),
+                                  color: Colors.red,
+                                  onPressed: () {
+                                    _showDeleteConfirmation(context, medicine);
+                                  },
+                                ),
+                            ]
                           ),
                         ],
                       ),
